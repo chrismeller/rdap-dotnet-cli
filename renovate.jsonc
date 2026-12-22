@@ -1,46 +1,42 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  // config:recommended includes the Dependency Dashboard issue and monorepo grouping.
-  "extends": ["config:recommended"],
-  "labels": ["dependencies"],
-  // Give new releases a few days to be yanked or patched before we pick them up.
-  "minimumReleaseAge": "3 days",
+  // Shared presets from https://github.com/chrismeller/renovate-config; its README says what each one does.
+  "extends": [
+    // best-practices, security alerts, a 3-day release age, majors held for Dependency Dashboard approval
+    "github>chrismeller/renovate-config",
+
+    // the .NET SDK pins and mcr.microsoft.com/dotnet images in one PR; Aspire, OpenTelemetry, xunit,
+    // NSubstitute and Verify groups; mise `dotnet:` tools on loose versioning
+    "github>chrismeller/renovate-config:dotnet",
+
+    // Dockerfile and Compose base images, and `# renovate:` comments in Dockerfiles and workflows
+    "github>chrismeller/renovate-config:docker",
+
+    // every Tailwind CLI pin in one PR
+    "github>chrismeller/renovate-config:tailwind",
+
+    // credentials for the chrismeller GitHub Packages NuGet feed (the GITHUB_PACKAGES_TOKEN organization
+    // credential in the Mend developer portal)
+    "github>chrismeller/renovate-config:github-packages",
+
+    // merge every non-major update once all of its checks pass; majors still wait for dashboard approval
+    "github>chrismeller/renovate-config:automerge-nonmajor",
+
+    // open update PRs only on Mondays (UTC); security fixes arrive at any time
+    "github>chrismeller/renovate-config:schedule-monday",
+
+    // every PR titled "deps: …"; release-please lists it under Dependency Updates. Keep last among the presets.
+    "github>chrismeller/renovate-config:release-deps"
+  ],
   "packageRules": [
     {
-      // NuGet packages (Directory.Packages.props, central package management).
-      "description": "Group non-major NuGet updates into one PR",
-      "matchManagers": ["nuget"],
-      "matchDatasources": ["nuget"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "NuGet packages (non-major)"
-    },
-    {
-      // Test-only packages can move together, including majors.
-      "description": "Group xUnit packages",
-      "matchDatasources": ["nuget"],
-      "matchPackageNames": ["xunit*"],
-      "groupName": "xUnit"
-    },
-    {
-      // .NET SDK pinned in global.json. The projects target net10.0 (LTS) and are
-      // published with Native AOT, so stay on the 10.0.x SDK line; moving to a new
-      // major is a deliberate change (TargetFramework, AOT, CI images), not a bot PR.
-      "description": ".NET SDK: stay on the 10.0 line",
+      "description": "Stay on the .NET 10 SDK line",
       "matchDatasources": ["dotnet-version"],
       "matchDepNames": ["dotnet-sdk"],
-      "allowedVersions": "<11.0.0",
-      "groupName": ".NET SDK",
-      "minimumReleaseAge": "0 days"
+      "allowedVersions": "<11.0.0"
     },
     {
-      "description": "Group GitHub Actions updates",
-      "matchManagers": ["github-actions"],
-      "groupName": "GitHub Actions"
-    },
-    {
-      // Linux release binaries are deliberately built on ubuntu-22.04 so they run on
-      // glibc 2.35+. Don't let Renovate bump runner images in runs-on.
-      "description": "Keep pinned GitHub runner images",
+      "description": "Keep the pinned GitHub runner images",
       "matchDatasources": ["github-runners"],
       "enabled": false
     }
