@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.1](https://github.com/chrismeller/rdap-dotnet-cli/compare/v0.2.0...v0.2.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **core:** detect domains written with fullwidth or halfwidth full stops ([feeab5b](https://github.com/chrismeller/rdap-dotnet-cli/commit/feeab5b5c260fdfb433a7367f4885c95db1fb114))
+
+
+### Dependencies
+
+* update dependency xunit.v3 to 4.0.4 ([#16](https://github.com/chrismeller/rdap-dotnet-cli/issues/16)) ([0fcf894](https://github.com/chrismeller/rdap-dotnet-cli/commit/0fcf894ec92c5ca95bcfd6520db865af12a46fe1))
+
 ## [0.2.0](https://github.com/chrismeller/rdap-dotnet-cli/compare/v0.1.0...v0.2.0) (2026-11-07)
 
 
